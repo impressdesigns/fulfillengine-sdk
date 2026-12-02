@@ -1,0 +1,16 @@
+# Packaging
+*.egg-info
+dist
+
+# Cache
+__pycache__
+.cache/
+
+# Docs
+site/
+
+# Test reporting
+coverage.xml
+
+# JetBrains
+.idea

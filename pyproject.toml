@@ -1,0 +1,111 @@
+[project]
+name = "idi-fulfillengine-sdk"
+version = "0.1.0"
+description = "Fulfill Engine SDK"
+authors = [
+    { name = "Bradley Reynolds", email = "bradley.reynolds@impressdesigns.com" },
+]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.14"
+dependencies = ["pydantic>=2.14.1", "niquests>=3.21.2"]
+
+[project.urls]
+repository = "https://github.com/impressdesigns/fulfillengine-sdk/"
+documentation = "https://impressdesigns.dev/fulfillengine-sdk/"
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    # DX
+    "nox>=2026.8.17",
+    "prek>=0.5.5",
+    # Linters
+    "ruff>=0.17.0",
+    "mypy>=2.4.0",
+    "ty>=0.0.87",
+]
+docs = [
+    "sphinx>=9.1.0",
+    # Theme
+    "furo>=2025.12.19",
+    # Extensions
+    "sphinx-autoapi>=3.8.1",
+    "releases>=2.1.1",
+]
+tests = [
+    "coverage>=7.16.2",
+    "pytest>=9.1.1",
+    # Extensions
+    "pytest-randomly>=5.0.0",
+]
+
+[tool.uv]
+# Sync with Dependabot's uv version
+required-version = ">=0.11.8"
+exclude-newer = "P7D"
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+# certifi 2026.10.19 is the release that distrusts the compromised eMudhra/emSign
+# intermediates (October 2026).
+# virtualenv 21.14.9 fixes GHSA-c978-59m8-c77v, GHSA-43mp-35q3-x3fq and GHSA-cw65-gx24-rc82 (October 2026).
+constraint-dependencies = ["certifi>=2026.10.19", "virtualenv>=21.14.9"]
+
+[tool.uv.build-backend]
+module-name = "fulfillengine_sdk"
+
+[tool.ruff]
+line-length = 120
+cache-dir = ".cache/ruff"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812", # (missing-trailing-comma) - Conflicts with formatter
+    "CPY001", # (Missing copyright notice at top of file) - No license
+]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"docs/*" = [
+    "INP001", # (File `docs/conf.py` is part of an implicit namespace package. Add an `__init__.py`.) - Docs are not modules
+]
+"tests/*" = [
+    "S101", # (Use of `assert` detected) - Yes, that's the point
+]
+
+[tool.ruff.lint.flake8-type-checking]
+# Pydantic evaluates annotations at runtime to build validators, so imports used only
+# in model annotations must stay at runtime scope. Without this, py314's deferred
+# annotations make TC rules think they are safe to move into a type-checking block.
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fulfillengine_sdk"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+# Still need to tell Mypy to ignore these
+[tool.ty.rules]
+unused-ignore-comment = "ignore"
+
+[tool.mypy]
+pretty = true
+num_workers = 4
+native_parser = true # required by num_workers
+plugins = ["pydantic.mypy"]
+cache_dir = ".cache/mypy"
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["fulfillengine_sdk"]
+source_dirs = ["tests"]
+data_file = ".cache/coverage/.coverage"
+
+[tool.pytest]
+strict = true
+cache_dir = ".cache/pytest"

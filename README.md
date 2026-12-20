@@ -10,4 +10,4 @@ for order in fulfill_engine.query_orders():
     print(order.id, order.status)
 ```
 
-Guides and the module index are at <https://impressdesigns.dev/fulfillengine-sdk/>.
+Guides and the module index are at <https://impressdesigns.github.io/fulfillengine-sdk/>.

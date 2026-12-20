@@ -222,6 +222,15 @@ wheels = [
 ]
 
 [[package]]
+name = "flit-core"
+version = "4.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz", hash = "sha256:84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460", size = 59707, upload-time = "2026-10-27T21:07:48.907Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d9/f0/e546c28b937f094b354ca29b9060c5f1dd5043a332b2905049a51420b7a2/flit_core-4.2.0-py3-none-any.whl", hash = "sha256:2bee22dc8ba89c2e35b4e1ad575e596aac945c85672dd8f3cad21b629036e044", size = 48025, upload-time = "2026-10-27T21:07:46.392Z" },
+]
+
+[[package]]
 name = "furo"
 version = "2025.12.19"
 source = { registry = "https://pypi.org/simple" }
@@ -280,7 +289,7 @@ docs = [
 ]
 release = [
     { name = "build" },
-    { name = "uv-build" },
+    { name = "flit-core" },
 ]
 tests = [
     { name = "coverage" },
@@ -310,7 +319,7 @@ docs = [
 ]
 release = [
     { name = "build", specifier = ">=1.6.1" },
-    { name = "uv-build", specifier = ">=0.13.15" },
+    { name = "flit-core", specifier = ">=4.2.0" },
 ]
 tests = [
     { name = "coverage", specifier = ">=7.16.2" },
@@ -882,16 +891,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/fd/30/cf3f81c6c160275c8c0205fd241ff099b5ff2c95cf0463dbde00f9438fad/urllib3_future-2.25.907.tar.gz", hash = "sha256:bbfd8540fc8350200fb7f96441fc53b6209adbd7ce87498744492dc3174fb662", size = 1708257, upload-time = "2026-11-19T09:46:02.591Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/59/e0/c777f53acea0108be931df1dcd15ce2914837965b52ee3cbacb700cbd1b3/urllib3_future-2.25.907-py3-none-any.whl", hash = "sha256:c2538cecdec979f6c1b3f42d1ddf52121a3e0f315d72e47cc1579ab8438de948", size = 890676, upload-time = "2026-11-19T09:46:01.02Z" },
-]
-
-[[package]]
-name = "uv-build"
-version = "0.13.15"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/74/fd/37dafd95427f62e61bbdc4dc7ca3a11cf77ff657e4ec617702398eac227d/uv_build-0.13.15.tar.gz", hash = "sha256:b847b769e79dc313110a8256a01eec134cab90bac1d96be6932a8a8077ed26d5", size = 481977, upload-time = "2026-12-12T10:33:52.467Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/83/9d/6175e95eaef29b2ebc837e8746ee9ef38c9e01431485cbd3a5ec135e1c79/uv_build-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:573fe488e167bf0a08383bbc5a3ba0b942c4943d337c28f2a8d3fe4c2cee86cb", size = 1349389, upload-time = "2026-12-12T10:33:40.297Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/85/60b47d5b90e190faac0aafbfffe965058f1d9336ec0abe206e9bb6201a32/uv_build-0.13.15-py3-none-musllinux_1_1_x86_64.whl", hash = "sha256:1169bde4bcf2209de649df2783014c2cd8c7037884dc36d55613862eead851df", size = 1426850, upload-time = "2026-12-12T10:33:47.291Z" },
 ]
 
 [[package]]
